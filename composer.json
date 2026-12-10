@@ -1,0 +1,30 @@
+{
+  "name": "loginwa/sdk",
+  "description": "Official LoginWA WhatsApp API PHP SDK: OTP, reverse OTP, messaging, media, broadcast, devices, and webhooks.",
+  "type": "library",
+  "keywords": [
+    "loginwa",
+    "whatsapp",
+    "whatsapp-api",
+    "whatsapp-otp",
+    "laravel",
+    "messaging",
+    "broadcast",
+    "sdk"
+  ],
+  "license": "MIT",
+  "require": {
+    "php": ">=8.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "LoginWA\\SDK\\": "php/src/"
+    }
+  },
+  "homepage": "https://loginwa.com/integrations",
+  "support": {
+    "docs": "https://loginwa.com/docs",
+    "issues": "https://github.com/satuapps/loginwa-sdk/issues",
+    "source": "https://github.com/satuapps/loginwa-sdk"
+  }
+}
