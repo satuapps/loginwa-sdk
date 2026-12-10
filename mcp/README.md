@@ -2,9 +2,15 @@
 
 Unofficial [Model Context Protocol](https://modelcontextprotocol.io) server for the [LoginWA](https://loginwa.com) WhatsApp API.
 
+[![satuapps/loginwa-sdk MCP server](https://glama.ai/mcp/servers/satuapps/loginwa-sdk/badges/score.svg)](https://glama.ai/mcp/servers/satuapps/loginwa-sdk)
+
 **USP:** no VPS, LoginWA hosts the WhatsApp engine. Free tier available; see [pricing](https://loginwa.com/pricing). This package is an **unofficial** community-oriented MCP wrapper around the public HTTP API.
 
 Pair devices in the browser at [loginwa.com/welcome](https://loginwa.com/welcome). Register with MCP attribution: [loginwa.com/register?utm_source=mcp](https://loginwa.com/register?utm_source=mcp).
+
+## Try on Glama
+
+Browse `@loginwa/mcp` on [Glama](https://glama.ai/mcp/servers/satuapps/loginwa-sdk) to inspect all 12 tools, check the server's quality score, or test the server online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
 
 ## Tools (P0)
 
