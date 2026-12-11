@@ -13,11 +13,12 @@ LoginWA hosts the WhatsApp engine, so your apps and AI agents can send text and 
 
 | Asset | Language / Runtime | Highlights | Path |
 |-------|--------------------|------------|------|
-| **JavaScript SDK** (`@loginwa/sdk`) | Node 18+ / ESM | Dependency-free `fetch` client for OTP, reverse OTP, text/media messaging, devices, webhooks, broadcast, IP whitelist | [`js/`](./js/) |
+| **JavaScript SDK** (`@loginwa/sdk`) | Node 18+ / ESM | Dependency-free `fetch` client on npm (`npm install @loginwa/sdk`) for OTP, reverse OTP, text/media/base64 messaging, devices, webhooks, broadcast, IP whitelist | [`js/`](./js/) |
 | **PHP SDK** (`loginwa/sdk`) | PHP 8.0+ | Dependency-free cURL client covering full v1 API | [`php/`](./php/) |
 | **Python SDK** (`loginwa`) | Python 3.9+ | Zero-dependency `urllib.request` client + constant-time `X-LoginWA-Signature` webhook verification | [`python/`](./python/) |
 | **Android SDK** | Kotlin / JVM | Coroutine-based OTP client library + runnable sample app | [`android/`](./android/) |
 | **MCP Server** (`@loginwa/mcp`) | TypeScript / Node | 12 tools for Cursor, Claude Code, Codex, VS Code, Windsurf, Cline, OpenClaw, and Hermes (`npx -y @loginwa/mcp`) | [`mcp/`](./mcp/) |
+| **n8n Community Node** (`n8n-nodes-loginwa`) | n8n / TypeScript | Official n8n node (`usableAsTool: true`) + webhook trigger with HMAC verification (`npm install n8n-nodes-loginwa`) | [`satuapps/n8n-nodes-loginwa`](https://github.com/satuapps/n8n-nodes-loginwa) |
 | **OTP Widget Snippet** | HTML / JS | Drop-in browser OTP form example | [`snippet/otp-widget.html`](./snippet/otp-widget.html) |
 | **Postman Collection** | Postman v2.1 | Ready-to-import collection for OTP, messaging, number check, pairing code, and groups | [`docs/postman/loginwa-api.postman_collection.json`](./docs/postman/loginwa-api.postman_collection.json) |
 | **SDK Quick Reference** | Markdown | Compact reference for SDK methods, paths, and error codes | [`docs/sdk.md`](./docs/sdk.md) |
@@ -89,11 +90,10 @@ is_valid = verify_webhook_signature(raw_body, signature_header, os.environ["LOGI
 
 Full usage and FastAPI webhook example: [`python/README.md`](./python/README.md).
 
-### JavaScript SDK
+### JavaScript SDK (`@loginwa/sdk`)
 
 ```bash
-cd js
-npm install
+npm install @loginwa/sdk
 ```
 
 ```js
