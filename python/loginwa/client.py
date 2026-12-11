@@ -11,7 +11,7 @@ from urllib import request as urllib_request
 
 DEFAULT_BASE_URL = "https://api.loginwa.com"
 DEFAULT_TIMEOUT = 15.0
-SDK_USER_AGENT = "loginwa-python/0.4.0"
+SDK_USER_AGENT = "loginwa-python/0.4.1"
 VALID_MEDIA_TYPES = ("image", "video", "document", "audio")
 MAX_NUMBER_CHECK_BATCH = 20
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "loginwa"
-version = "0.4.0"
+version = "0.4.1"
 description = "Official zero-dependency Python SDK for the LoginWA WhatsApp API and OTP platform."
 readme = "README.md"
 license = "MIT"
