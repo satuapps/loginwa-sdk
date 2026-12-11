@@ -64,10 +64,10 @@ Reverse OTP ("Login with WhatsApp"): `POST /api/v1/auth/reverse/start` returns a
 
 ## Quick Start
 
-### Python SDK
+### Python SDK (`loginwa`)
 
 ```bash
-pip install "git+https://github.com/satuapps/loginwa-sdk.git#subdirectory=python"
+pip install loginwa
 ```
 
 ```python
@@ -115,11 +115,10 @@ const state = await client.getReverseOtp(rev.session_id); // pending | verified 
 
 Details: [`js/README.md`](./js/README.md).
 
-### PHP SDK
+### PHP SDK (`loginwa/sdk`)
 
 ```bash
-cd php
-composer install
+composer require loginwa/sdk
 ```
 
 ```php

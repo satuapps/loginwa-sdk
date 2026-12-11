@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "loginwa"
-version = "0.1.0"
+version = "0.4.0"
 description = "Official zero-dependency Python SDK for the LoginWA WhatsApp API and OTP platform."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.9"
 authors = [
   { name = "LoginWA", email = "dev@loginwa.com" },
@@ -24,7 +25,6 @@ keywords = [
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.9",
@@ -32,6 +32,7 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Communications",
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
@@ -39,7 +40,7 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://loginwa.com"
+Homepage = "https://loginwa.com/integrations"
 Documentation = "https://loginwa.com/docs"
 Repository = "https://github.com/satuapps/loginwa-sdk"
 Issues = "https://github.com/satuapps/loginwa-sdk/issues"

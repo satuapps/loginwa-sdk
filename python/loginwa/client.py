@@ -11,7 +11,7 @@ from urllib import request as urllib_request
 
 DEFAULT_BASE_URL = "https://api.loginwa.com"
 DEFAULT_TIMEOUT = 15.0
-SDK_USER_AGENT = "loginwa-python/0.1.0"
+SDK_USER_AGENT = "loginwa-python/0.4.0"
 VALID_MEDIA_TYPES = ("image", "video", "document", "audio")
 MAX_NUMBER_CHECK_BATCH = 20
 
@@ -228,8 +228,9 @@ class LoginWaClient:
         self,
         phone: str,
         media_type: str,
-        media_url: str,
+        media_url: Optional[str] = None,
         *,
+        media_base64: Optional[str] = None,
         caption: Optional[str] = None,
         filename: Optional[str] = None,
         mimetype: Optional[str] = None,
@@ -238,16 +239,23 @@ class LoginWaClient:
         meta: Optional[Mapping[str, Any]] = None,
         reply_to: Optional[Mapping[str, Any]] = None,
     ) -> dict[str, Any]:
-        """Send a media WhatsApp message (image, video, document, or audio)."""
+        """Send a media WhatsApp message (image, video, document, or audio).
+
+        Provide either ``media_url`` (public HTTPS URL) or ``media_base64``
+        (raw base64 or data URI, up to 10 MB decoded).
+        """
         if media_type not in VALID_MEDIA_TYPES:
             allowed = ", ".join(VALID_MEDIA_TYPES)
             raise ValueError(f"media_type must be one of: {allowed}")
+        if not media_url and not media_base64:
+            raise ValueError("media_url or media_base64 is required")
 
         payload = _compact(
             {
                 "phone": phone,
                 "type": media_type,
                 "media_url": media_url,
+                "media_base64": media_base64,
                 "caption": caption,
                 "filename": filename,
                 "mimetype": mimetype,

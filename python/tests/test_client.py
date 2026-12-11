@@ -373,6 +373,26 @@ class LoginWaClientTests(unittest.TestCase):
         self.assertEqual(ctx.exception.code, "network_error")
         self.assertIn("DNS lookup failed", ctx.exception.message)
 
+    def test_send_media_base64_and_missing_source_validation(self) -> None:
+        opener = _RecordingOpener(_FakeHTTPResponse({"status": "queued", "message_id": "msg_b64"}))
+        client = LoginWaClient("sec_demo_key", opener=opener)
+        res = client.send_media(
+            "6281234567890",
+            "document",
+            media_base64="JVBERi0xLjQ=",
+            filename="invoice.pdf",
+            mimetype="application/pdf",
+            caption="Attached",
+        )
+        self.assertEqual(res["message_id"], "msg_b64")
+        sent_body = json.loads(opener.requests[0][0].data.decode("utf-8"))
+        self.assertEqual(sent_body["media_base64"], "JVBERi0xLjQ=")
+        self.assertNotIn("media_url", sent_body)
+        self.assertEqual(sent_body["filename"], "invoice.pdf")
+
+        with self.assertRaises(ValueError):
+            client.send_media("6281234567890", "image")
+
 
 class WebhookSignatureTests(unittest.TestCase):
     def setUp(self) -> None:

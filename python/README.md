@@ -8,16 +8,16 @@ Zero-dependency Python 3.9+ client for the [LoginWA](https://loginwa.com) WhatsA
 
 ## Install
 
-Install directly from this repository:
+Install from PyPI:
+
+```bash
+pip install loginwa
+```
+
+Or install directly from GitHub:
 
 ```bash
 pip install "git+https://github.com/satuapps/loginwa-sdk.git#subdirectory=python"
-```
-
-Or install in editable mode from a local clone:
-
-```bash
-pip install -e ./python
 ```
 
 ## Quick Start
@@ -37,13 +37,24 @@ try:
     res = client.send_message("6281234567890", "Hello from LoginWA Python SDK!")
     print("Sent message:", res["message_id"])
 
-    # 2. Send an image or PDF document by public HTTPS URL
+    # 2. Send an image or PDF document by public HTTPS URL or base64
     client.send_media(
         phone="6281234567890",
         media_type="document",
         media_url="https://example.com/invoice.pdf",
         caption="Your invoice is attached.",
         filename="invoice.pdf",
+    )
+
+    # Or send a local file via media_base64 (no public file URL needed)
+    import base64
+    pdf_b64 = base64.b64encode(open("invoice.pdf", "rb").read()).decode("ascii")
+    client.send_media(
+        phone="6281234567890",
+        media_type="document",
+        media_base64=pdf_b64,
+        filename="invoice.pdf",
+        mimetype="application/pdf",
     )
 
     # 3. Send and verify a WhatsApp OTP
@@ -72,7 +83,7 @@ except LoginWaError as err:
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | `send_message(phone, message, ...)` | `POST /api/v1/messages/send` | Send a text message (supports E.164 phones and group JIDs) |
-| `send_media(phone, media_type, media_url, ...)` | `POST /api/v1/messages/send` | Send `image`, `video`, `document`, or `audio` |
+| `send_media(phone, media_type, media_url=None, *, media_base64=None, ...)` | `POST /api/v1/messages/send` | Send `image`, `video`, `document`, or `audio` via URL or base64 |
 | `delete_message(message_id, phone, ...)` | `POST /api/v1/messages/delete` | Revoke an outbound message (no quota consumed) |
 | `get_message(message_id)` | `GET /api/v1/messages/{messageId}` | Poll message status (`queued`, `sent`, `delivered`, `read`, `failed`, `revoked`) |
 | `start_otp(phone, ...)` | `POST /api/v1/auth/start` | Generate and send a WhatsApp OTP code |
@@ -130,4 +141,4 @@ python3 -m unittest discover -s python/tests -v
 
 ## License
 
-MIT. See [`../LICENSE`](../LICENSE).
+MIT. See [LICENSE](https://github.com/satuapps/loginwa-sdk/blob/main/LICENSE).

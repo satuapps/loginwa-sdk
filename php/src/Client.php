@@ -79,7 +79,7 @@ class Client
      * Send a WhatsApp message (text or media).
      *
      * @param array<string, mixed> $payload phone (required); for text: message;
-     *        for media: type (image|video|document|audio) + media_url, plus
+     *        for media: type (image|video|document|audio) + media_url or media_base64, plus
      *        optional caption, filename, mimetype, ptt; optional device_id, meta,
      *        reply_to ({id, remote_jid?, from_me?}; aliases replyTo, quoted).
      * @return array<string, mixed>
@@ -386,6 +386,31 @@ class Client
         }
 
         return is_array($data) ? $data : ['raw' => $response];
+    }
+
+    /**
+     * Verify an incoming LoginWA webhook HMAC-SHA256 signature (`X-LoginWA-Signature`).
+     *
+     * Accepts either a raw hex digest or a `sha256=<hex>` prefixed header value.
+     */
+    public static function verifyWebhookSignature(string $rawBody, ?string $signatureHeader, string $secret): bool
+    {
+        if ($secret === '' || $signatureHeader === null) {
+            return false;
+        }
+
+        $sig = trim($signatureHeader);
+        if (stripos($sig, 'sha256=') === 0) {
+            $sig = substr($sig, 7);
+        }
+        $sig = strtolower(trim($sig));
+        if ($sig === '' || ! ctype_xdigit($sig)) {
+            return false;
+        }
+
+        $expected = hash_hmac('sha256', $rawBody, $secret);
+
+        return hash_equals($expected, $sig);
     }
 
     /**

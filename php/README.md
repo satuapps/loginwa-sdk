@@ -36,6 +36,30 @@ $wa->sendMessage([
     'media_url' => 'https://cdn.example.com/promo.jpg',
     'caption'   => 'Promo today!',
 ]);
+
+// Document from base64 (no public file URL needed)
+$wa->sendMessage([
+    'phone'        => '6281234567890',
+    'type'         => 'document',
+    'media_base64' => base64_encode(file_get_contents('/path/to/invoice.pdf')),
+    'filename'     => 'invoice.pdf',
+    'mimetype'     => 'application/pdf',
+    'caption'      => 'Your invoice is attached.',
+]);
+```
+
+## Webhook Signature Verification
+
+```php
+use LoginWA\SDK\Client;
+
+$rawBody = file_get_contents('php://input');
+$sig = $_SERVER['HTTP_X_LOGINWA_SIGNATURE'] ?? null;
+
+if (! Client::verifyWebhookSignature($rawBody, $sig, getenv('LOGINWA_WEBHOOK_SECRET'))) {
+    http_response_code(401);
+    exit('Invalid signature');
+}
 ```
 
 ## OTP
@@ -50,12 +74,14 @@ $verify = $wa->verifyOtp([
 
 ## Methods
 
-**OTP**
-- `startOtp(array $payload)` — `phone`, optional `country_code`, `otp_length`, `message_template`, `device_id`, `meta`
-- `verifyOtp(array $payload)` — `session_id`, `otp_code`
+**OTP & Reverse OTP**
+- `startOtp(array $payload)` - `phone`, optional `country_code`, `otp_length`, `message_template`, `device_id`, `meta`
+- `verifyOtp(array $payload)` - `session_id`, `otp_code`
+- `startReverseOtp(array $payload = [])` - optional `phone`, `country_code`, `device_id`, `meta`
+- `getReverseOtp(string $sessionId)` - returns `pending`, `verified`, `expired`, or `failed`
 
 **Messaging**
-- `sendMessage(array $payload)` — `phone` + (`message` for text, or `type` + `media_url` for media; optional `caption`, `filename`, `mimetype`, `ptt`, `device_id`, `meta`, `reply_to`)
+- `sendMessage(array $payload)` - `phone` + (`message` for text, or `type` + `media_url` / `media_base64` for media; optional `caption`, `filename`, `mimetype`, `ptt`, `device_id`, `meta`, `reply_to`)
 - `deleteMessage(array $payload)` — `message_id`, `phone`, optional `device_id` (revoke; no quota)
 - `getMessage(string $messageId)` — status queued|sent|delivered|read|failed|revoked
 - `checkNumbers(array $phones, ?string $deviceId = null)` — up to 20 numbers
