@@ -1,25 +1,43 @@
 {
   "name": "@loginwa/sdk",
-  "version": "0.3.0",
-  "description": "LoginWA WhatsApp API client (JS): OTP, reverse OTP, messaging, media, broadcast, devices, webhooks",
+  "version": "0.4.0",
+  "description": "Official JavaScript and TypeScript SDK for the LoginWA WhatsApp API (v1): OTP, reverse OTP, text and base64/URL media messaging, webhooks, groups, devices, and broadcasts",
   "main": "src/index.js",
+  "types": "src/index.d.ts",
   "type": "module",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "keywords": [
     "loginwa",
     "whatsapp",
     "whatsapp-api",
+    "whatsapp-otp",
     "otp",
     "messaging",
+    "webhooks",
     "broadcast",
     "sdk"
   ],
+  "author": "LoginWA",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/satuapps/loginwa-sdk.git",
     "directory": "js"
   },
-  "homepage": "https://loginwa.com/docs",
+  "homepage": "https://loginwa.com/integrations",
   "bugs": {
     "url": "https://github.com/satuapps/loginwa-sdk/issues"
   }

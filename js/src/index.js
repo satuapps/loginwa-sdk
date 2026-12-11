@@ -171,27 +171,30 @@ export class LoginWAClient {
   // --- Messaging -----------------------------------------------------------
 
   /**
-   * Send a WhatsApp message (text or media). For media types, `mediaUrl`
-   * must be a public https URL the engine can fetch.
+   * Send a WhatsApp message (text or media). For media types, provide either
+   * `mediaUrl` (public https URL) or `mediaBase64` (raw base64 or data URI,
+   * up to 10 MB decoded).
    * @param {Object} params
    * @param {string} params.phone
-   * @param {string} [params.message]   - required for text
+   * @param {string} [params.message]     - required for text
    * @param {'text'|'image'|'video'|'document'|'audio'} [params.type='text']
-   * @param {string} [params.mediaUrl]  - required for media types
+   * @param {string} [params.mediaUrl]    - public https URL (media types)
+   * @param {string} [params.mediaBase64] - base64 or data URI up to 10 MB decoded (media types)
    * @param {string} [params.caption]
-   * @param {string} [params.filename]  - for documents
+   * @param {string} [params.filename]    - for documents
    * @param {string} [params.mimetype]
-   * @param {boolean} [params.ptt]      - send audio as a voice note
+   * @param {boolean} [params.ptt]        - send audio as a voice note
    * @param {string} [params.deviceId]
    * @param {Object} [params.meta]
-   * @param {Object} [params.replyTo]  - { id, remote_jid?, from_me? }
+   * @param {Object} [params.replyTo]     - { id, remote_jid?, from_me? }
    */
   async sendMessage(params) {
     return this._post('/messages/send', compact({
       phone: params.phone,
       message: params.message,
       type: params.type,
-      media_url: params.mediaUrl,
+      media_url: params.mediaUrl ?? params.media_url,
+      media_base64: params.mediaBase64 ?? params.media_base64,
       caption: params.caption,
       filename: params.filename,
       mimetype: params.mimetype,
@@ -224,24 +227,24 @@ export class LoginWAClient {
     return this._get(`/messages/${encodeURIComponent(messageId)}`);
   }
 
-  /** Convenience: send an image by public URL. */
-  sendImage({ phone, mediaUrl, caption, deviceId, meta } = {}) {
-    return this.sendMessage({ phone, type: 'image', mediaUrl, caption, deviceId, meta });
+  /** Convenience: send an image by public URL or base64. */
+  sendImage({ phone, mediaUrl, mediaBase64, caption, filename, mimetype, deviceId, meta } = {}) {
+    return this.sendMessage({ phone, type: 'image', mediaUrl, mediaBase64, caption, filename, mimetype, deviceId, meta });
   }
 
-  /** Convenience: send a video by public URL. */
-  sendVideo({ phone, mediaUrl, caption, deviceId, meta } = {}) {
-    return this.sendMessage({ phone, type: 'video', mediaUrl, caption, deviceId, meta });
+  /** Convenience: send a video by public URL or base64. */
+  sendVideo({ phone, mediaUrl, mediaBase64, caption, filename, mimetype, deviceId, meta } = {}) {
+    return this.sendMessage({ phone, type: 'video', mediaUrl, mediaBase64, caption, filename, mimetype, deviceId, meta });
   }
 
-  /** Convenience: send a document by public URL. */
-  sendDocument({ phone, mediaUrl, filename, caption, mimetype, deviceId, meta } = {}) {
-    return this.sendMessage({ phone, type: 'document', mediaUrl, filename, caption, mimetype, deviceId, meta });
+  /** Convenience: send a document by public URL or base64. */
+  sendDocument({ phone, mediaUrl, mediaBase64, filename, caption, mimetype, deviceId, meta } = {}) {
+    return this.sendMessage({ phone, type: 'document', mediaUrl, mediaBase64, filename, caption, mimetype, deviceId, meta });
   }
 
-  /** Convenience: send audio by public URL (set ptt:true for a voice note). */
-  sendAudio({ phone, mediaUrl, ptt, mimetype, deviceId, meta } = {}) {
-    return this.sendMessage({ phone, type: 'audio', mediaUrl, ptt, mimetype, deviceId, meta });
+  /** Convenience: send audio by public URL or base64 (set ptt:true for a voice note). */
+  sendAudio({ phone, mediaUrl, mediaBase64, ptt, filename, mimetype, deviceId, meta } = {}) {
+    return this.sendMessage({ phone, type: 'audio', mediaUrl, mediaBase64, ptt, filename, mimetype, deviceId, meta });
   }
 
   /**
@@ -444,6 +447,47 @@ export class LoginWAClient {
 /** Strip everything but digits from a phone number. */
 export function formatPhone(phone) {
   return (phone || '').replace(/[^0-9]/g, '');
+}
+
+/**
+ * Verify a LoginWA webhook HMAC-SHA256 signature (`X-LoginWA-Signature`).
+ * Uses Web Crypto (`crypto.subtle`) so it works in Node 18+, Cloudflare
+ * Workers, Deno, Bun, and modern browsers with zero runtime dependencies.
+ *
+ * @param {string|Uint8Array} rawBody
+ * @param {string} signatureHeader
+ * @param {string} secret
+ * @returns {Promise<boolean>}
+ */
+export async function verifyWebhookSignature(rawBody, signatureHeader, secret) {
+  if (!secret || typeof signatureHeader !== 'string') {
+    return false;
+  }
+
+  const provided = signatureHeader.trim().replace(/^sha256=/i, '').toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(provided)) {
+    return false;
+  }
+
+  const enc = new TextEncoder();
+  const keyBytes = enc.encode(String(secret));
+  const bodyBytes = rawBody instanceof Uint8Array ? rawBody : enc.encode(String(rawBody ?? ''));
+
+  const key = await globalThis.crypto.subtle.importKey(
+    'raw',
+    keyBytes,
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const sigBuf = await globalThis.crypto.subtle.sign('HMAC', key, bodyBytes);
+  const expected = Array.from(new Uint8Array(sigBuf), (b) => b.toString(16).padStart(2, '0')).join('');
+
+  let diff = expected.length ^ provided.length;
+  for (let i = 0; i < expected.length; i++) {
+    diff |= expected.charCodeAt(i) ^ provided.charCodeAt(i);
+  }
+  return diff === 0;
 }
 
 export default LoginWAClient;

@@ -1,6 +1,6 @@
 {
   "name": "@loginwa/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Unofficial LoginWA MCP server: device status, OTP, reverse OTP, send/delete message, and broadcast campaigns for AI agents",
   "type": "module",
   "main": "./dist/index.js",
@@ -44,7 +44,7 @@
     "url": "git+https://github.com/satuapps/loginwa-sdk.git",
     "directory": "mcp"
   },
-  "homepage": "https://loginwa.com",
+  "homepage": "https://loginwa.com/docs/ai-agents",
   "bugs": {
     "url": "https://github.com/satuapps/loginwa-sdk/issues"
   },
