@@ -19,6 +19,7 @@ LoginWA hosts the WhatsApp engine, so your apps and AI agents can send text and 
 | **Android SDK** | Kotlin / JVM | Coroutine-based OTP client library + runnable sample app | [`android/`](./android/) |
 | **MCP Server** (`@loginwa/mcp`) | TypeScript / Node | 12 tools for Cursor, Claude Code, Codex, VS Code, Windsurf, Cline, OpenClaw, and Hermes (`npx -y @loginwa/mcp`) | [`mcp/`](./mcp/) |
 | **n8n Community Node** (`n8n-nodes-loginwa`) | n8n / TypeScript | Official n8n node (`usableAsTool: true`) + webhook trigger with HMAC verification (`npm install n8n-nodes-loginwa`) | [`satuapps/n8n-nodes-loginwa`](https://github.com/satuapps/n8n-nodes-loginwa) |
+| **WooCommerce Plugin** (`loginwa-woocommerce`) | WordPress / PHP 8+ | Installable HPOS-compatible plugin ZIP for automatic order notifications, courier/resi tracking box, admin alerts, and EN/ID presets | [`satuapps/loginwa-woocommerce`](https://github.com/satuapps/loginwa-woocommerce) |
 | **OTP Widget Snippet** | HTML / JS | Drop-in browser OTP form example | [`snippet/otp-widget.html`](./snippet/otp-widget.html) |
 | **Postman Collection** | Postman v2.1 | Ready-to-import collection for OTP, messaging, number check, pairing code, and groups | [`docs/postman/loginwa-api.postman_collection.json`](./docs/postman/loginwa-api.postman_collection.json) |
 | **SDK Quick Reference** | Markdown | Compact reference for SDK methods, paths, and error codes | [`docs/sdk.md`](./docs/sdk.md) |
