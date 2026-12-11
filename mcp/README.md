@@ -2,6 +2,8 @@
 
 Unofficial [Model Context Protocol](https://modelcontextprotocol.io) server for the [LoginWA](https://loginwa.com) WhatsApp API.
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-satuapps-loginwa-sdk-e01a51b5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-satuapps-loginwa-sdk-e01a51b5)
+
 [![satuapps/loginwa-sdk MCP server](https://glama.ai/mcp/servers/satuapps/loginwa-sdk/badges/score.svg)](https://glama.ai/mcp/servers/satuapps/loginwa-sdk)
 
 **USP:** no VPS, LoginWA hosts the WhatsApp engine. Free tier available; see [pricing](https://loginwa.com/pricing). This package is an **unofficial** community-oriented MCP wrapper around the public HTTP API.
