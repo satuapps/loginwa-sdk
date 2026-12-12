@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.satuapps/loginwa-mcp",
+  "title": "LoginWA WhatsApp API",
+  "description": "Managed WhatsApp API MCP server for OTP, reverse OTP, messaging, devices, and campaigns.",
+  "websiteUrl": "https://loginwa.com/docs/ai-agents",
+  "repository": {
+    "url": "https://github.com/satuapps/loginwa-sdk",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "version": "0.2.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@loginwa/mcp",
+      "version": "0.2.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "LOGINWA_API_KEY",
+          "description": "Secret API key from your LoginWA app dashboard (free tier: 100 messages/month at loginwa.com/auth/otp)",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "LOGINWA_BASE_URL",
+          "description": "Optional custom API base URL (defaults to https://api.loginwa.com/api/v1)",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
