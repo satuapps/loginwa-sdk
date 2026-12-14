@@ -1,6 +1,6 @@
 {
   "name": "@loginwa/mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Unofficial LoginWA MCP server: device status, OTP, reverse OTP, send/delete message, and broadcast campaigns for AI agents",
   "type": "module",
   "main": "./dist/index.js",
@@ -56,5 +56,6 @@
     "@types/node": "^22.20.1",
     "tsx": "^4.23.12",
     "typescript": "^5.9.3"
-  }
+  },
+  "mcpName": "io.github.satuapps/loginwa-mcp"
 }
