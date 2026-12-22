@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * @loginwa/mcp, unofficial LoginWA MCP server (stdio).
+ * @loginwa/mcp, official LoginWA MCP server (stdio).
  *
  * Env:
  *   LOGINWA_API_KEY  required to call tools. The process starts without it so
@@ -17,7 +17,7 @@ import { LoginWAClient } from './client.js';
 import { DEFAULT_BASE_URL, PRICING_URL, REGISTER_URL, WELCOME_URL } from './constants.js';
 import { registerTools } from './tools.js';
 
-const PACKAGE_VERSION = '0.2.0';
+const PACKAGE_VERSION = '0.2.2';
 
 function createServer(): McpServer {
   const apiKey = process.env.LOGINWA_API_KEY?.trim() ?? '';
@@ -42,7 +42,7 @@ function createServer(): McpServer {
     'loginwa://overview',
     {
       title: 'LoginWA overview',
-      description: 'What this unofficial MCP server can do and where to pair devices',
+      description: 'What the LoginWA MCP server can do and where to pair devices',
       mimeType: 'text/markdown',
     },
     async () => ({
@@ -51,7 +51,7 @@ function createServer(): McpServer {
           uri: 'loginwa://overview',
           mimeType: 'text/markdown',
           text: [
-            '# LoginWA MCP (unofficial)',
+            '# LoginWA MCP',
             '',
             'Hosted WhatsApp API gateway, **no VPS required**. Free tier available.',
             `- Pair / reconnect devices: ${WELCOME_URL}`,

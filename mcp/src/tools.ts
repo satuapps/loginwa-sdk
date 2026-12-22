@@ -100,6 +100,12 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
         'List LoginWA WhatsApp devices (or one device by id) and report online/offline honestly. ' +
         `If a device is not online, instruct the user to open ${WELCOME_URL} to pair. ` +
         'Does not start in-chat QR/pairing races.',
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
       inputSchema: {
         device_id: z
           .string()
@@ -141,6 +147,12 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
       title: 'Start OTP',
       description:
         'Start a LoginWA OTP session: send a one-time code to a WhatsApp phone number via a connected device.',
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
       inputSchema: {
         phone: z.string().describe('Recipient phone (E.164 or digits, e.g. 6281234567890)'),
         country_code: z.string().optional().describe('Optional country code digits, e.g. 62'),
@@ -185,6 +197,12 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
     {
       title: 'Verify OTP',
       description: 'Verify an OTP code against a LoginWA session_id returned by otp_start.',
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
       inputSchema: {
         session_id: z.string().describe('OTP session_id from otp_start'),
         otp_code: z.string().describe('Code entered by the user'),
@@ -211,6 +229,12 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
         'with `phone` only that number can complete it (6-digit code). Billed only when the login succeeds. ' +
         'Poll reverse_otp_status or listen for the otp.verified webhook. Requires an online device owned by the app; ' +
         `otherwise direct the user to ${WELCOME_URL}`,
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
       inputSchema: {
         phone: z
           .string()
@@ -259,6 +283,12 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
         'Check a reverse OTP session from reverse_otp_start: pending (with expires_in), verified (with phone and ' +
         'verified_at), expired, or failed (with reason, e.g. sender_hidden when WhatsApp hides the sender number; ' +
         'fall back to otp_start).',
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
       inputSchema: {
         session_id: z.string().describe('session_id from reverse_otp_start'),
       },
@@ -280,6 +310,12 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
       description:
         'Send a WhatsApp text or media message from a connected LoginWA device. ' +
         'Media types require a public https media_url.',
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
       inputSchema: {
         phone: z
           .string()
@@ -349,6 +385,8 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
       annotations: {
         destructiveHint: true,
         readOnlyHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
       },
       inputSchema: {
         message_id: z.string().describe('WhatsApp key.id from send'),
@@ -376,6 +414,12 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
       title: 'Get WhatsApp message status',
       description:
         'Poll one message owned by this app: queued, sent, delivered, read, failed, or revoked.',
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
       inputSchema: {
         message_id: z.string().describe('WhatsApp message_id or trace_id from send'),
       },
@@ -395,6 +439,12 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
     {
       title: 'List broadcast campaigns',
       description: 'List LoginWA broadcast campaigns (paginated).',
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
       inputSchema: {
         page: z.number().int().min(1).optional().describe('Page number (default 1)'),
       },
@@ -414,6 +464,12 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
     {
       title: 'Get broadcast campaign',
       description: 'Get details for a LoginWA broadcast campaign by id.',
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
       inputSchema: {
         campaign_id: z.string().describe('Campaign id'),
       },
@@ -434,6 +490,12 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
       title: 'Create broadcast campaign',
       description:
         'Create a LoginWA broadcast campaign with an inline contact list. Starts as draft (or queued if schedule_at is set). Call send_campaign to begin.',
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
       inputSchema: {
         name: z.string().describe('Campaign name'),
         message: z
@@ -492,6 +554,12 @@ export function registerTools(server: McpServer, client: LoginWAClient): void {
       description:
         'Queue a draft/queued/paused LoginWA campaign for sending. Requires at least one online device; otherwise direct the user to ' +
         WELCOME_URL,
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
       inputSchema: {
         campaign_id: z.string().describe('Campaign id to send'),
       },
