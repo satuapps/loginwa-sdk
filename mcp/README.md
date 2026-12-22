@@ -1,14 +1,42 @@
 # @loginwa/mcp
 
-Unofficial [Model Context Protocol](https://modelcontextprotocol.io) server for the [LoginWA](https://loginwa.com) WhatsApp API.
+Official [Model Context Protocol](https://modelcontextprotocol.io) server for the [LoginWA](https://loginwa.com) hosted WhatsApp API.
 
+[![mcptry](https://mcptry.com/badge/io.github.satuapps/loginwa-mcp)](https://mcptry.com/servers/io.github.satuapps/loginwa-mcp)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-satuapps-loginwa-sdk-e01a51b5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-satuapps-loginwa-sdk-e01a51b5)
-
 [![satuapps/loginwa-sdk MCP server](https://glama.ai/mcp/servers/satuapps/loginwa-sdk/badges/score.svg)](https://glama.ai/mcp/servers/satuapps/loginwa-sdk)
 
-**USP:** no VPS, LoginWA hosts the WhatsApp engine. Free tier available; see [pricing](https://loginwa.com/pricing). This package is an **unofficial** community-oriented MCP wrapper around the public HTTP API.
+**USP:** no VPS, LoginWA hosts the WhatsApp engine. Free tier includes 100 messages/month; see [pricing](https://loginwa.com/pricing). Connect directly via **Remote Streamable HTTP (`https://loginwa.com/mcp`)** with zero local install, or run `@loginwa/mcp` locally over stdio.
 
 Pair devices in the browser at [loginwa.com/welcome](https://loginwa.com/welcome). Register with MCP attribution: [loginwa.com/register?utm_source=mcp](https://loginwa.com/register?utm_source=mcp).
+
+## Remote Streamable HTTP (recommended, zero local install)
+
+Endpoint: **`https://loginwa.com/mcp`** (stateless Streamable HTTP JSON-RPC 2.0).
+
+Pass your LoginWA Secret API Key in the `Authorization` header (`Bearer <LOGINWA_API_KEY>`) or `X-Api-Key`:
+
+### Claude Code (Remote HTTP)
+
+```bash
+claude mcp add --transport http loginwa https://loginwa.com/mcp \
+  --header "Authorization: Bearer YOUR_API_KEY"
+```
+
+### Cursor / VS Code / Windsurf / Generic Remote MCP JSON
+
+```json
+{
+  "mcpServers": {
+    "loginwa": {
+      "url": "https://loginwa.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
 
 ## Try on Glama
 
@@ -39,7 +67,7 @@ Set `LOGINWA_API_KEY` to your dashboard API key secret. Requests go to `https://
 
 Optional: `LOGINWA_BASE_URL` (default `https://api.loginwa.com/api/v1`).
 
-## Install snippets
+## Local stdio install snippets (@loginwa/mcp)
 
 After publish (`npm i -g @loginwa/mcp`) or from a local checkout (`npm run build` then `node /absolute/path/to/dist/index.js`).
 
